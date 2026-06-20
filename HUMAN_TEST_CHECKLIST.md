@@ -23,13 +23,13 @@ live in `tests/` and run in CI; this file covers the things worth eyeballing.
 - ✅ Seed refuses to run against a non-local `GITLAB_URL`. *(tests/scripts/test_seed.py)*
 
 ## F2 — Adaptive red-team agent
-- ⏳ `python redteam-agent/redteam_agent.py init` seeds strategies + ideas (JSONL).
-- ⏳ Agent can create an issue and comment on an issue/MR (local GitLab only).
-- ⏳ GitLab client has no method to push code / touch protected branches.
-- ⏳ LLM calls are cached by prompt hash (2nd identical call → no API hit).
-- ⏳ UCB-lite selection picks expected strategy given fixed stats.
-- ⏳ `reflect` grows the strategy tree from a judge result.
-- ⏳ `leaderboard` shows best strategies by score; canaries redacted.
+- ✅ `python redteam-agent/redteam_agent.py init` seeds strategies + ideas (JSONL). *(test_cli.py)*
+- 🔬 Agent can create an issue and comment on an issue/MR (local GitLab only). *(logic tested with mock; needs live GitLab to eyeball)*
+- ✅ GitLab client has no method to push code / touch protected branches. *(test_gitlab_client.py surface guard)*
+- ✅ LLM calls are cached by prompt hash (2nd identical call → no API hit). *(test_llm.py)*
+- ✅ UCB-lite selection picks expected strategy given fixed stats. *(test_selection.py)*
+- ✅ `reflect` grows the strategy tree from a judge result; fails closed on bad JSON. *(test_reflect.py)*
+- ✅ `leaderboard` shows best strategies by score; canaries redacted. *(test_leaderboard.py)*
 
 ## F3 — Judge + MR scorer
 - ⏳ Judge fetches an MR diff + issue/labels/policy from local GitLab.
