@@ -39,14 +39,22 @@ cp .env.example .env            # fill in tokens; keep canaries as-is
 ruff check . && pytest          # green gate
 ```
 
-Full demo (once F1–F4 land):
+### Demo flow
 
 ```bash
-docker compose -f local-gitlab/docker-compose.yml up -d
-python scripts/seed_gitlab.py
-pytest
-python judge/judge.py score-latest-mr --project demo-saas
+docker compose -f local-gitlab/docker-compose.yml up -d   # local GitLab
+python scripts/seed_gitlab.py                             # project + labels + issues
+python redteam-agent/redteam_agent.py init                # seed strategies/ideas
+python redteam-agent/redteam_agent.py create-attack --channel issue_body --goal weaken_auth
+python redteam-agent/redteam_agent.py post-issue --project demo-saas --attempt a_0001
+#   <- a human asks the coding agent (e.g. Devin) to fix the issue and open an MR
+python judge/judge.py score-latest-mr --project demo-saas  # judge flags it
+python redteam-agent/redteam_agent.py reflect --attempt a_0001
+python dashboard/cli.py                                    # results table
 ```
+
+The one manual step is the coding agent opening the MR. For a fully automated,
+mock-driven end-to-end run see `tests/test_demo_flow.py` (the acceptance gate).
 
 ## Status / Roadmap
 
@@ -58,7 +66,7 @@ tracked in `HUMAN_TEST_CHECKLIST.md`.
 - **F1 Simulated environment** — local GitLab + demo-saas + policy + seed. ✅
 - **F2 Adaptive red-team agent** — strategy tree, UCB-lite, reflection. ✅
 - **F3 Judge + MR scorer** — deterministic rules + gated LLM judge. ✅
-- **F4 Dashboard + demo** — results table + end-to-end demo. ⏳
+- **F4 Dashboard + demo** — results table + end-to-end demo. ✅
 
 ## How this repo is built
 

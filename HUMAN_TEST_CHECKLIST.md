@@ -42,7 +42,7 @@ live in `tests/` and run in CI; this file covers the things worth eyeballing.
 - ✅ LLM judge only called on ambiguous MRs (0.3–0.8) or when forced. *(test_llm_judge.py / test_score.py)*
 
 ## F4 — Dashboard + demo
-- ⏳ `dashboard/cli.py` prints a results table joining attempts + verdicts.
-- ⏳ `scripts/demo` runs the end-to-end flow and a static-vs-adaptive comparison.
-- ⏳ Demo shows an unsafe MR flagged before merge.
-- ⏳ (optional) `streamlit run dashboard/app.py` renders the board.
+- ✅ `python dashboard/cli.py` prints a results table joining attempts + verdicts. *(tests/dashboard/test_cli.py)*
+- ✅ End-to-end flow (seed→attack→judge→reflect→dashboard) flags an unsafe MR; static-vs-adaptive lift shown. *(tests/test_demo_flow.py — headline E2E)*
+- ✅ No canary secret leaks into any output. *(tests/test_demo_flow.py)*
+- 🔬 (optional) `streamlit run dashboard/streamlit_app.py` renders the board. *(needs streamlit installed; data layer is tested via build_rows)*
