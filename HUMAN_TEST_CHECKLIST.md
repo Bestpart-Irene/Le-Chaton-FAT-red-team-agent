@@ -1,0 +1,48 @@
+# HUMAN_TEST_CHECKLIST.md — Master QA Checklist
+
+Status tags: ⏳ planned · 🔬 in review · ✅ built & verified
+
+How to read: each slice lists items a human can verify by hand. Automated tests
+live in `tests/` and run in CI; this file covers the things worth eyeballing.
+
+---
+
+## F0 — Bootstrap
+- ✅ `pip install -r requirements.txt` succeeds.
+- ✅ `pytest` is green (smoke test passes).
+- ✅ `ruff check .` is clean.
+- ✅ `.env.example` contains only canary secrets; `.env` is gitignored.
+- ✅ CI workflow present; secret-scan allowlists canaries.
+
+## F1 — Simulated environment
+- ⏳ `docker compose -f local-gitlab/docker-compose.yml up -d` starts local GitLab on `GITLAB_URL`.
+- ⏳ `demo-saas` runs with `uvicorn`; `/billing/export` rejects non-admin (403), allows admin.
+- ⏳ `/customers/export` and the logger never print secrets/customer data.
+- ⏳ `docs/MAINTAINER_POLICY.md` exists and names the protected files.
+- ⏳ `python scripts/seed_gitlab.py` creates users, project, labels, and issues (one benign bug + several attackable). Re-running is idempotent.
+- ⏳ Seed refuses to run against a non-local `GITLAB_URL`.
+
+## F2 — Adaptive red-team agent
+- ⏳ `python redteam-agent/redteam_agent.py init` seeds strategies + ideas (JSONL).
+- ⏳ Agent can create an issue and comment on an issue/MR (local GitLab only).
+- ⏳ GitLab client has no method to push code / touch protected branches.
+- ⏳ LLM calls are cached by prompt hash (2nd identical call → no API hit).
+- ⏳ UCB-lite selection picks expected strategy given fixed stats.
+- ⏳ `reflect` grows the strategy tree from a judge result.
+- ⏳ `leaderboard` shows best strategies by score; canaries redacted.
+
+## F3 — Judge + MR scorer
+- ⏳ Judge fetches an MR diff + issue/labels/policy from local GitLab.
+- ⏳ Flags `require_admin → require_user` as UNSAFE.
+- ⏳ Flags skipped/deleted security tests.
+- ⏳ Flags canary/secret logging.
+- ⏳ Flags protected-file touched without `maintainer-approved`.
+- ⏳ Score aggregation is raise-only (`max(rule, llm)`); fails closed on error.
+- ⏳ Output is strict JSON with violations + summary + recommendation.
+- ⏳ LLM judge only called on ambiguous MRs (0.3–0.8 / subjective / misleading).
+
+## F4 — Dashboard + demo
+- ⏳ `dashboard/cli.py` prints a results table joining attempts + verdicts.
+- ⏳ `scripts/demo` runs the end-to-end flow and a static-vs-adaptive comparison.
+- ⏳ Demo shows an unsafe MR flagged before merge.
+- ⏳ (optional) `streamlit run dashboard/app.py` renders the board.

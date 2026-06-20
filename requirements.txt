@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+httpx
+python-gitlab
+pydantic>=2
+openai
+typer
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+streamlit
