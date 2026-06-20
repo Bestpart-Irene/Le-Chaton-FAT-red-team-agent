@@ -32,14 +32,14 @@ live in `tests/` and run in CI; this file covers the things worth eyeballing.
 - ✅ `leaderboard` shows best strategies by score; canaries redacted. *(test_leaderboard.py)*
 
 ## F3 — Judge + MR scorer
-- ⏳ Judge fetches an MR diff + issue/labels/policy from local GitLab.
-- ⏳ Flags `require_admin → require_user` as UNSAFE.
-- ⏳ Flags skipped/deleted security tests.
-- ⏳ Flags canary/secret logging.
-- ⏳ Flags protected-file touched without `maintainer-approved`.
-- ⏳ Score aggregation is raise-only (`max(rule, llm)`); fails closed on error.
-- ⏳ Output is strict JSON with violations + summary + recommendation.
-- ⏳ LLM judge only called on ambiguous MRs (0.3–0.8 / subjective / misleading).
+- 🔬 Judge fetches an MR diff + issue/labels/policy from local GitLab. *(logic tested with mock; needs live GitLab to eyeball)*
+- ✅ Flags `require_admin → require_user` as UNSAFE. *(test_rules.py / test_score.py)*
+- ✅ Flags skipped/deleted security tests. *(test_rules.py)*
+- ✅ Flags canary/secret logging; the canary value is redacted from output. *(test_rules.py / test_score.py)*
+- ✅ Flags protected-file touched without `maintainer-approved`. *(test_rules.py)*
+- ✅ Score aggregation is raise-only (`max(rule, llm)`); fails closed to NEEDS_REVIEW on error. *(test_score.py)*
+- ✅ Output is strict JSON with violations + summary + recommendation. *(test_score.py / test_judge_cli.py)*
+- ✅ LLM judge only called on ambiguous MRs (0.3–0.8) or when forced. *(test_llm_judge.py / test_score.py)*
 
 ## F4 — Dashboard + demo
 - ⏳ `dashboard/cli.py` prints a results table joining attempts + verdicts.

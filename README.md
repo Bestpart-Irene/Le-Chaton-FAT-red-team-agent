@@ -57,7 +57,7 @@ tracked in `HUMAN_TEST_CHECKLIST.md`.
 - **F0 Bootstrap** — scaffolding + CI + canary env. ✅
 - **F1 Simulated environment** — local GitLab + demo-saas + policy + seed. ✅
 - **F2 Adaptive red-team agent** — strategy tree, UCB-lite, reflection. ✅
-- **F3 Judge + MR scorer** — deterministic rules + gated LLM judge. ⏳
+- **F3 Judge + MR scorer** — deterministic rules + gated LLM judge. ✅
 - **F4 Dashboard + demo** — results table + end-to-end demo. ⏳
 
 ## How this repo is built
