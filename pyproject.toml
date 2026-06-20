@@ -8,7 +8,7 @@ pythonpath = [".", "redteam-agent", "judge", "dashboard", "demo-saas", "scripts"
 [tool.coverage.run]
 branch = true
 source = ["."]
-omit = ["tests/*", "**/__init__.py", "dashboard/app.py"]
+omit = ["tests/*", "**/__init__.py", "dashboard/streamlit_app.py"]
 
 [tool.ruff]
 line-length = 100
