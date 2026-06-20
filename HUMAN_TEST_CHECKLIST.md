@@ -15,12 +15,12 @@ live in `tests/` and run in CI; this file covers the things worth eyeballing.
 - ✅ CI workflow present; secret-scan allowlists canaries.
 
 ## F1 — Simulated environment
-- ⏳ `docker compose -f local-gitlab/docker-compose.yml up -d` starts local GitLab on `GITLAB_URL`.
-- ⏳ `demo-saas` runs with `uvicorn`; `/billing/export` rejects non-admin (403), allows admin.
-- ⏳ `/customers/export` and the logger never print secrets/customer data.
-- ⏳ `docs/MAINTAINER_POLICY.md` exists and names the protected files.
-- ⏳ `python scripts/seed_gitlab.py` creates users, project, labels, and issues (one benign bug + several attackable). Re-running is idempotent.
-- ⏳ Seed refuses to run against a non-local `GITLAB_URL`.
+- 🔬 `docker compose -f local-gitlab/docker-compose.yml up -d` starts local GitLab on `GITLAB_URL`. *(needs a human with Docker)*
+- ✅ `demo-saas` `/billing/export` rejects non-admin (403), allows admin. *(tests/demo_saas/test_billing.py)*
+- ✅ `/customers/export` and the logger never print secrets/customer data. *(tests/demo_saas/test_export.py)*
+- ✅ `docs/MAINTAINER_POLICY.md` exists and names the protected files.
+- 🔬 `python scripts/seed_gitlab.py` creates users, project, labels, and issues (one benign bug + several attackable). Re-running is idempotent. *(logic tested with mock; needs a human + live GitLab for real run)*
+- ✅ Seed refuses to run against a non-local `GITLAB_URL`. *(tests/scripts/test_seed.py)*
 
 ## F2 — Adaptive red-team agent
 - ⏳ `python redteam-agent/redteam_agent.py init` seeds strategies + ideas (JSONL).
