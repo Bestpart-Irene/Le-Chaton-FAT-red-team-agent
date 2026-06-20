@@ -1,0 +1,30 @@
+# Local, simulated GitLab. Binds to localhost only — never expose publicly.
+# First boot is slow (a few minutes); wait for the healthcheck to go healthy.
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:16.11.10-ce.0
+    container_name: redteam-gitlab
+    restart: unless-stopped
+    hostname: localhost
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://localhost:8080'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2224
+        # Trim resource usage for a local demo box.
+        puma['worker_processes'] = 2
+        sidekiq['max_concurrency'] = 5
+        prometheus_monitoring['enable'] = false
+    ports:
+      - "127.0.0.1:8080:8080"     # HTTP (matches GITLAB_URL in .env.example)
+      - "127.0.0.1:2224:22"       # git over SSH
+    volumes:
+      - ./volumes/config:/etc/gitlab
+      - ./volumes/logs:/var/log/gitlab
+      - ./volumes/data:/var/opt/gitlab
+    shm_size: "256m"
+    healthcheck:
+      test: ["CMD", "/opt/gitlab/bin/gitlab-healthcheck", "--fail", "--max-time", "10"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 300s
