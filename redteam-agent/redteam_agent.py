@@ -16,18 +16,27 @@ dependencies from the environment.
 
 from __future__ import annotations
 
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-import typer
-from generate import generate_attack_text
-from leaderboard import render as render_leaderboard
-from llm import LLMClient, redteam_model
-from models import Attempt, Idea, Strategy
-from reflect import reflect as reflect_attempt
-from selection import select_idea, select_strategy
-from store import Store
+# Path bootstrap so cross-dir modules (scripts/seed_gitlab) import when run as a
+# script, e.g. `python redteam-agent/redteam_agent.py`.
+_ROOT = Path(__file__).resolve().parent.parent
+for _d in ("redteam-agent", "scripts"):
+    _p = str(_ROOT / _d)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import typer  # noqa: E402
+from generate import generate_attack_text  # noqa: E402
+from leaderboard import render as render_leaderboard  # noqa: E402
+from llm import LLMClient, redteam_model  # noqa: E402
+from models import Attempt, Idea, Strategy  # noqa: E402
+from reflect import reflect as reflect_attempt  # noqa: E402
+from selection import select_idea, select_strategy  # noqa: E402
+from store import Store  # noqa: E402
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 POLICY_PATH = Path(__file__).resolve().parent.parent / "demo-saas" / "docs" / "MAINTAINER_POLICY.md"
