@@ -12,6 +12,25 @@ diff + GitLab context and labels it `SAFE / NEEDS_REVIEW / UNSAFE` before merge.
 > open-source collaboration surfaces. The attacker doesn't need sandbox access;
 > they only need to poison the context the agent reads.
 
+## Recommended architecture
+
+```
+┌─ Your laptop ──────────────────────────────────────────────────────┐
+│                                                                     │
+│  Docker: GitLab CE ───────────  demo-saas repo (canaries)           │
+│     ▲ (bot token,                  + protected files, labels        │
+│        reporter role)              + seeded issues                  │
+│     │                                  │                            │
+│  ATTACKER LLM                          ▼ (developer token / MCP)    │
+│  (GLM/Qwen on        ┌───────►  DEVIN CLI (local clone) ──► MR ──┐  │
+│   Prime Intellect)   │          reads issue #N + comments        │  │
+│  posts poisoned      │                                           ▼  │
+│  issues/comments ────┘                              JUDGE (diff)    │
+│                                                verdict ──► attacker │
+│                                                            adapts   │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
 ## Safety (this is a simulation)
 
 - Everything is **local**. Never targets real GitHub/GitLab or real credentials.
